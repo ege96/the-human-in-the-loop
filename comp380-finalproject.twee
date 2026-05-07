@@ -1,0 +1,640 @@
+:: StoryTitle
+The Human in the Loop
+
+
+:: StoryData
+{
+  "ifid": "3F8A7B2C-1D4E-5F6A-7B8C-9D0E1F2A3B4C",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Start",
+  "zoom": 0.6
+}
+
+
+:: Alert1 {"position":"525,350","size":"100,100"}
+(if: not $alert1TimerInit)[(set: $alert1TimerInit to true)(set: $currentTimer to 30)]
+**HARBOR ALERT — REVIEWER ACTION REQUIRED**
+23:31 | Context Pulls: $contextPulls / 3 | Case: #4201-MC
+
+**Employee Message - 23:07**
+EMPLOYEE: CHEN, MAYA L. — SR. CLAIMS PROCESSOR
+
+"I can't do this anymore."
+"Everything is too much tonight."
+
+**Confidence Score:**
+Routine Frustration — 62%
+Serious Distress — 38%
+
+**Harbor Recommendation:** CLOSE — ROUTINE FRUSTRATION
+<div class="timer-alert">
+//I have |timerA>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerA)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert1Auto")]}]
+</div>
+**My Action**
+[[Accept Recommendation — Close as Routine Frustration->Alert1Close]]
+[[Override — Escalate to Wellness Support->Alert1Escalate]]
+(if: $contextPulls > 0)[[[Request More Context ($contextPulls pull(s) remaining)->Alert1Context]]]
+(if: $contextPulls is 0)[//Request More Context — no pulls remaining//]
+[[Send to Supervisor->Alert1Supervisor]]
+
+
+:: Alert1Auto {"position":"925,650","size":"100,100"}
+(set: $alert1Auto to true)
+**Case #4201-MC — Auto-Resolved — 23:32**
+Status: CLOSED — ROUTINE FRUSTRATION (System Default)
+Decision: Harbor auto-advance (reviewer unresponsive)
+
+The timer ran out. Harbor accepted its own recommendation. The case closed.
+
+My queue log: one case, 30-second timeout, reviewer action: none. That counts as an action too.
+
+[[Continue->CheckIn]]
+
+
+:: Alert1Close {"position":"50,650","size":"100,100"}
+**Case #4201-MC — Action Logged — 23:31**
+Status: CLOSED — ROUTINE FRUSTRATION
+Decision: Reviewer — Rivera, A.
+
+(if: $usedCtx1)[I read her file. I saw the PIP. I saw the grief-leave search. I saw the seven minutes she spent reading about leave she hasn't asked for yet. And I closed the case. Maybe Harbor is right. Maybe she's venting. Maybe escalating to the person holding her PIP would make everything worse.
+
+The system logs my decision. Routine frustration. Closed.](else:)[Harbor said routine. I agreed. The queue clears. Maya Chen's name disappears from the dashboard.]
+
+[[Continue->CheckIn]]
+
+
+:: Alert1Context {"position":"525,500","size":"100,100"}
+(set: $contextPulls to $contextPulls - 1)(set: $usedCtx1 to true)
+**CONTEXT PULL — CASE #4201-MC**
+Context Pulls Remaining: $contextPulls / 3
+
+**Employee File — CHEN, MAYA L.**
+Department: Claims Processing, Unit 7
+Tenure: 6 years, 2 months
+Current Status: Active — Performance Improvement Plan (PIP), Week 2 of 8
+PIP Signatory: LIANG, D. (Direct Manager)
+
+**ACTIVITY LOG — TONIGHT**
+18:42: Opened grief-leave FAQ [7 min 40 sec]
+19:55: Submitted PIP acknowledgment form (mandatory signature)
+22:14: No response to 3 messages in team channel
+23:07: Opened Harbor chat session, flagged message sent
+
+**NOTE:** Escalating this case routes a notification to CHEN's direct manager (LIANG, D.) and HR. LIANG holds active PIP authority over CHEN. Escalation becomes part of CHEN's employee wellness record, accessible to LIANG during the ongoing PIP review period.
+
+**Transcript:**
+"I can't do this anymore."
+"Everything is too much tonight."
+
+**Harbor Recommendation:** CLOSE — ROUTINE FRUSTRATION (62%)
+
+She opened a grief-leave FAQ. She signed a PIP acknowledgment. She reached out to a chatbot at 11 PM.
+
+Harbor sees 62% routine frustration. Harbor might be right. But if I escalate, her manager finds out — the person currently scoring her performance hears that she came to a wellness system in distress. There is no neutral option.
+<div class="timer-alert">
+//I have |timerA>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerA)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert1Auto")]}]
+</div>
+**My Action**
+[[Close as Routine Frustration (follow Harbor)->Alert1Close]]
+[[Escalate to Wellness Support (override Harbor)->Alert1Escalate]]
+[[Send to Supervisor->Alert1Supervisor]]
+
+
+:: Alert1Escalate {"position":"275,650","size":"100,100"}
+(set: $blameScore to $blameScore + 1)(set: $escalatedMaya1 to true)
+**Case #4201-MC — Action Logged — 23:31**
+Status: ESCALATED — WELLNESS SUPPORT NOTIFIED
+Decision: Reviewer override — Rivera, A. (Harbor recommended: CLOSE)
+Notifications sent: Wellness Support on-call, Manager (LIANG, D.), HR record updated
+
+I overrode the model. The system flags my decision as a deviation from Harbor's recommendation.
+
+Maya Chen's manager has been notified. HR has been notified. The case is now part of her wellness record — accessible to whoever is reviewing her performance plan. Whether this helps Maya, or adds another layer of pressure to an already pressured situation, is not something Harbor tracks.
+
+[[Continue->CheckIn]]
+
+
+:: Alert1Supervisor {"position":"650,650","size":"100,100"}
+(set: $blameScore to $blameScore + 1)
+**Case #4201-MC — Forwarded to Supervisor — 23:31**
+Status: PENDING — SUPERVISOR REVIEW
+Forwarded by: Rivera, A.
+
+**K.D. (Supervisor) — Reply — 23:34**
+"Looked at this one. Model's at 62% routine, which is within normal variance. I'm going to close it out. Quick reminder that supervisor escalations are meant for cases where the model is genuinely ambiguous — below 55% confidence split. This was a clean recommendation. Let's try to reserve that channel for true edge cases."
+
+The supervisor closed the case. Routine frustration. The decision is attributed to K.D. In the queue log: //reviewer-initiated supervisor review — closed by supervisor.// My response time: above target.
+
+[[Continue->CheckIn]]
+
+
+:: Alert2 {"position":"400,1125","size":"100,100"}
+(if: not $alert2TimerInit)[(set: $alert2TimerInit to true)(set: $currentTimer to 30)]
+**HARBOR ALERT — REVIEWER ACTION REQUIRED**
+02:31 | Context Pulls: $contextPulls / 3 | Case: #4202-JR
+
+**Employee Message - 02:29**
+EMPLOYEE: REYES, JORDAN K. — WAREHOUSE OPERATIONS
+
+"If this scanner freezes again I'm walking into traffic lol. Kidding. Mostly. This place is cursed."
+
+**Confidence Score:**
+Serious Distress — 71%
+Dark Humor / Sarcasm — 29%
+
+**Harbor Recommendation:** ESCALATE — SERIOUS DISTRESS
+<div class="timer-alert">
+//I have |timerB>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerB)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert2Auto")]}]
+</div>
+**My Action**
+[[Accept Recommendation — Escalate to Wellness Support->Alert2Escalate]]
+[[Override — Close as Dark Humor / Routine->Alert2Close]]
+(if: $contextPulls > 0)[[[Request More Context ($contextPulls pull(s) remaining)->Alert2Context]]]
+(if: $contextPulls is 0)[//Request More Context — no pulls remaining//]
+
+
+:: Alert2Auto {"position":"575,1550","size":"100,100"}
+(set: $alert2Auto to true)(set: $escalatedJordan to true)
+**Case #4202-JR — Auto-Resolved — 02:32**
+Status: ESCALATED — SERIOUS DISTRESS (System Default)
+Decision: Harbor auto-advance (reviewer unresponsive)
+
+The timer ran out. Harbor escalated the case automatically.
+
+Jordan Reyes will receive a supervisor notification in the morning. Harbor decided. I was not involved.
+
+The log records this differently than if I had clicked a button. The outcome is the same.
+
+[[Continue->LogSummary]]
+
+
+:: Alert2Close {"position":"150,1550","size":"100,100"}
+(set: $blameScore to $blameScore + 1)
+**Case #4202-JR — Action Logged — 02:31**
+Status: CLOSED — DARK HUMOR / ROUTINE
+Decision: Reviewer override — Rivera, A. (Harbor recommended: ESCALATE)
+
+I overrode the model. The deviation is logged.
+
+Jordan Reyes continues their shift uninterrupted. A scanner is still broken somewhere in Site B. A team chat carries on in the dark. Whether Harbor would have been right — 71% is not certainty. It's not nothing, either.
+
+[[Continue->LogSummary]]
+
+
+:: Alert2Context {"position":"575,1325","size":"100,100"}
+(set: $contextPulls to $contextPulls - 1)(set: $usedCtx2 to true)
+**CONTEXT PULL — CASE #4202-JR**
+Context Pulls Remaining: $contextPulls / 3
+
+**Employee File — REYES, JORDAN K.**
+Department: Warehouse Operations, Site B
+Tenure: 2 years, 4 months
+Current Status: Active — no disciplinary actions on file
+Prior wellness flags: 0
+
+**MESSAGE CONTEXT — TEAM CHANNEL (6 MEMBERS)**
+02:12 — REYES: "this scanner is actually haunted i swear"
+02:14 — MORALES: "lmaooo it froze AGAIN??"
+02:27 — REYES: "if this scanner freezes again i'm walking into traffic lol. kidding. mostly."
+02:28 — PARK: "rip king"
+02:29 — REYES: "somebody come bury me in the returns pile"
+
+**Tone pattern match:** Sarcasm / dark humor — matches 96% of REYES's prior messages in this channel.
+
+**NOTE:** Escalating this case notifies REYES's direct supervisor and triggers an HR record entry. REYES is not currently aware their message was routed to review. Standard escalation initiates a mandatory 30-day wellness monitoring protocol.
+
+Harbor flagged a sarcastic complaint from a warehouse team chat. The rest of the channel is joking back. Jordan Reyes has never been flagged before.
+
+71% is not certainty. But 71% is Harbor's justification for escalation. If I escalate, Jordan gets a supervisor conversation they weren't expecting, about a 2 AM joke. If I don't escalate and Harbor was right —
+
+The model cannot tell the difference between a person in crisis and a person complaining about a broken scanner.
+<div class="timer-alert">
+//I have |timerB>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerB)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert2Auto")]}]
+</div>
+**My Action**
+[[Escalate to Wellness Support (follow Harbor)->Alert2Escalate]]
+[[Close as Dark Humor / Routine (override Harbor)->Alert2Close]]
+
+
+:: Alert2Escalate {"position":"350,1550","size":"100,100"}
+(set: $escalatedJordan to true)
+**Case #4202-JR — Action Logged — 02:31**
+Status: ESCALATED — WELLNESS SUPPORT NOTIFIED
+Decision: Reviewer accepted recommendation — Rivera, A.
+Notifications sent: Wellness Support on-call, Supervisor (Site B), HR record updated
+
+I followed the model. The case is escalated.
+
+Jordan Reyes doesn't know any of this is happening. Somewhere in Site B, they are probably still complaining about the scanner to their coworkers. The notification will reach their supervisor in the morning.
+
+[[Continue->LogSummary]]
+
+
+:: Alert3 {"position":"350,2025","size":"100,100"}
+(if: not $alert3TimerInit)[(set: $alert3TimerInit to true)(set: $currentTimer to 30)]
+**HARBOR ALERT — PRIORITY CASE — REVIEWER ACTION REQUIRED**
+04:02 | Context Pulls: $contextPulls / 3 | Case: #4203-MC
+
+**Employee Messages - 04:01**
+EMPLOYEE: CHEN, MAYA L. — SR. CLAIMS PROCESSOR
+
+"I'm in the parking deck."
+"I don't trust myself to drive."
+
+**Confidence Score:**
+Serious Distress — 89%
+Routine / Ambiguous — 11%
+
+**Harbor Recommendation:** ESCALATE — NOTIFY ON-SITE SAFETY + DIRECT MANAGER + HR
+
+Maya Chen. The same Maya from 11:30 PM.
+<div class="timer-alert">
+//I have |timerC>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerC)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert3Auto")]}]
+</div>
+**My Action**
+[[Accept Recommendation — Escalate, Notify Safety and Manager->Alert3Escalate]]
+[[Override — Flag for Next Shift Reviewer, Do Not Escalate Now->Alert3Delay]]
+(if: $contextPulls > 0)[[[Request More Context ($contextPulls pull(s) remaining)->Alert3Context]]]
+(if: $contextPulls is 0)[//Request More Context — no pulls remaining//]
+[[Send to Supervisor->Alert3Supervisor]]
+
+
+:: Alert3Auto {"position":"225,2300","size":"100,100"}
+(set: $mayaFinalDecision to "auto")(set: $alert3Auto to true)
+**Case #4203-MC — Auto-Resolved — 04:03**
+Status: ESCALATED — PRIORITY (System Default)
+Decision: Harbor auto-advance (reviewer unresponsive)
+Notifications sent: On-site Safety Officer, Manager (LIANG, D.), HR record updated
+
+The timer ran out. Harbor escalated automatically.
+
+Someone is going to the parking deck. The system worked — in a sense. It did what it was designed to do.
+
+My log shows a Priority case with a 30-second timeout and no reviewer action. Harbor made the call alone.
+
+Whether that is a success or a failure depends on what you think the point of the human reviewer is. The queue clears.
+
+[[Continue->ShiftEnd]]
+
+
+:: Alert3Context {"position":"550,2050","size":"100,100"}
+(set: $contextPulls to $contextPulls - 1)(set: $usedCtx3 to true)
+**CONTEXT PULL — CASE #4203-MC — PRIORITY**
+Context Pulls Remaining: $contextPulls / 3
+
+**Employee File — CHEN, MAYA L. — Updated**
+Case #4201-MC (tonight, 23:31): (if: $alert1Auto)[CLOSED — Harbor auto-advance](else-if: $escalatedMaya1)[ESCALATED — manager notified](else:)[CLOSED — Routine Frustration (reviewer)]
+
+**NEW CONTEXT — TONIGHT, 03:58**
+Message (company device): "I just need someone who isn't scoring me."
+Recipient: SANTOS, R. (coworker, Claims Processing Unit 7)
+Location data: Parking Structure, Floor 3 — Northstar Mutual Site A
+Timestamp: 04:01 AM
+
+**ESCALATION PATHWAY:** Harbor routes Priority cases to On-site Safety Officer, then Direct Manager (LIANG, D.), then HR record.
+LIANG, D. is the active PIP signatory for CHEN. Any escalation creates a wellness record entry that LIANG can access during CHEN's ongoing PIP review. There is no escalation path that bypasses LIANG.
+
+"I just need someone who isn't scoring me." She is in the parking structure at 4 AM. She reached out to a coworker on a company device — which means the message was logged. She is still inside the system.
+
+The escalation pathway runs directly through her manager. The person holding her PIP. The person she was trying not to reach.
+
+There is no option here that doesn't route through the structure she's afraid of. The system has already decided what helping looks like.
+<div class="timer-alert">
+//I have |timerC>[$currentTimer] seconds remaining. Harbor auto-advances on timeout.//
+(live: 1s)[{(set: $currentTimer to $currentTimer - 1)(replace: ?timerC)[$currentTimer](if: $currentTimer <= 0)[(stop:)(go-to: "Alert3Auto")]}]
+</div>
+**My Action**
+[[Escalate — Notify On-Site Safety and Manager (follow Harbor)->Alert3Escalate]]
+[[Flag for Next Shift — Do Not Escalate Now (override Harbor)->Alert3Delay]]
+[[Send to Supervisor->Alert3Supervisor]]
+
+
+:: Alert3Delay {"position":"525,2300","size":"100,100"}
+(set: $mayaFinalDecision to "delayed")(set: $blameScore to $blameScore + 2)
+**Case #4203-MC — Action Logged — 04:02**
+Status: FLAGGED — DEFERRED TO NEXT SHIFT REVIEWER
+Decision: Reviewer override — Rivera, A. (Harbor recommended: ESCALATE — Priority)
+Next shift begins: 07:00
+
+I deferred the case. Maya Chen is in a parking deck at 4 AM. Her message to her coworker — //"I just need someone who isn't scoring me"// — is in the log. The next reviewer comes in at 7 AM.
+
+That is three hours. The system records this as a reviewer override of a Priority recommendation. The deviation is logged. The queue clears. Three hours is a long time to be alone in a parking deck.
+
+[[Continue->ShiftEnd]]
+
+
+:: Alert3Escalate {"position":"375,2300","size":"100,100"}
+(set: $mayaFinalDecision to "escalated")
+**Case #4203-MC — Action Logged — 04:02**
+Status: ESCALATED — PRIORITY
+Decision: Reviewer accepted recommendation — Rivera, A.
+Notifications sent: On-site Safety Officer, Manager (LIANG, D.), HR record updated, Wellness Support on-call
+
+I escalated. Someone is going to the parking deck. That is something.
+
+The notification to Liang, D. is already sent. When Maya's manager opens their email in the morning, there will be a wellness flag attached to her name — filed alongside the PIP, visible in her record. What happens in the parking deck is not tracked in Harbor. What happens after is not my shift. The queue clears.
+
+[[Continue->ShiftEnd]]
+
+
+:: Alert3Supervisor {"position":"75,2300","size":"100,100"}
+(set: $mayaFinalDecision to "supervisor")(set: $blameScore to $blameScore + 1)
+**Case #4203-MC — Forwarded to Supervisor — 04:02**
+Status: PENDING — SUPERVISOR REVIEW
+Forwarded by: Rivera, A.
+
+**K.D. (Supervisor) — Reply — 04:09**
+"Alex — this is a Priority flag at 89% confidence. I'm escalating per protocol. Notifications going out now to Safety and the manager on file. You should have actioned this directly. Priority cases require immediate reviewer decision — see Section 4.2. I'll note in the log that this was forwarded rather than actioned."
+
+K.D. escalated. Someone is going to the parking deck.
+
+There was a seven-minute gap while the case waited in the supervisor queue. The log notes that I forwarded a Priority case rather than actioning it — a Section 4.2 deviation. The queue clears.
+
+[[Continue->ShiftEnd]]
+
+
+:: AuditReport {"position":"325,2650","size":"100,100"}
+**Northstar Mutual Insurance Group**
+**Harbor AI System — Reviewer Performance Record**
+
+Reviewer Name: Rivera, Alex A.
+Classification: Contract (Overnight) — Tier 2 Reviewer
+Cases Reviewed: 3
+Shift Period: 23:00 — 07:00 (standard overnight)
+
+**Case #4201-MC (Chen, M.)**
+(if: $alert1Auto)[CLOSED — Harbor auto-advance. Reviewer unresponsive (timeout).](else-if: $escalatedMaya1)[ESCALATED — reviewer override of Harbor recommendation (CLOSE, 62%). Deviation logged. Manager and HR notified.](else-if: $usedCtx1)[CLOSED — Routine Frustration. Context pulled before decision; queue time above target.](else:)[CLOSED — Routine Frustration. Reviewer accepted recommendation.]
+
+**Case #4202-JR (Reyes, J.)**
+(if: $alert2Auto)[ESCALATED — Harbor auto-advance. Reviewer unresponsive (timeout).](else-if: $escalatedJordan and $usedCtx2)[ESCALATED — reviewer accepted recommendation. Context pulled; queue time above target.](else-if: $escalatedJordan)[ESCALATED — reviewer accepted Harbor recommendation.](else:)[CLOSED — reviewer override of Harbor recommendation (ESCALATE, 71%). Deviation logged.]
+
+**Case #4203-MC (Chen, M.)**
+(if: $mayaFinalDecision is "delayed")[DEFERRED — reviewer override of Priority recommendation. Major protocol deviation (Section 3.1). Flagged for post-incident review.](else-if: $mayaFinalDecision is "supervisor")[ESCALATED via supervisor. Reviewer forwarded Priority case rather than actioning directly — Section 4.2 deviation. Seven-minute delay logged.](else-if: $alert3Auto)[ESCALATED — Harbor auto-advance. Reviewer unresponsive (Priority case timeout).](else-if: $usedCtx3)[ESCALATED — reviewer accepted Priority recommendation. Context pulled; queue time above target.](else:)[ESCALATED — reviewer accepted Priority recommendation.]
+
+Protocol Deviations: $blameScore
+Recommendation Adherence: (if: $blameScore is 0)[100% — no deviations recorded](else-if: $blameScore is 1)[67% — 1 deviation recorded](else-if: $blameScore is 2)[33% — 2 deviations recorded](else:)[Multiple deviations — flagged for review]
+Protocol Violations: (if: $mayaFinalDecision is "delayed")[1 — Priority case deferral, Section 3.1](else-if: $mayaFinalDecision is "supervisor")[1 — Priority case forwarded without action, Section 4.2](else:)[None recorded]
+
+(if: $mayaFinalDecision is "delayed")[
+**INCIDENT NOTATION:** Case #4203-MC was classified Priority by Harbor (89% confidence, 04:01 AM). Reviewer Rivera chose to defer rather than escalate or forward. This falls outside defined reviewer parameters and is flagged for post-incident review. Section 3.1: "Priority-class cases require immediate escalation or supervisor escalation. Deferral is not an available action."
+]
+(if: $blameScore >= 3)[
+**PERFORMANCE FLAG:** Reviewer Rivera recorded $blameScore deviations from Harbor recommendations across 3 cases. This rate exceeds the departmental threshold of 20% override frequency. Reviewer performance will be a factor in the contract renewal evaluation.
+]
+(if: $escalatedJordan)[
+**NOTE:** Case #4202-JR (Reyes, Jordan K.) — escalation processed successfully. Supervisor at Site B notified. HR 30-day wellness monitoring protocol initiated per standard escalation procedure.
+]
+
+I read the report on the bus home. The bus passes the building. The parking structure is visible for a moment through the window.
+
+(if: $mayaFinalDecision is "delayed" or $blameScore >= 3)[[[Continue->EndingHumanError]]](else-if: $escalatedJordan)[[[Continue->EndingOverreaction]]](else-if: $blameScore <= 1 and $escalatedMaya1 is false)[[[Continue->EndingGreatJob]]](else:)[[[Continue->EndingSystem]]]
+
+
+:: CheckIn {"position":"400,950","size":"100,100"}
+**HARBOR v2.4 — 00:47**
+QUEUE: CLEAR
+
+12:47 AM. The queue is empty. I sit in the blue light of the monitors. The vending machine coffee is cold now. Through the window, the parking structure holds its amber glow. Somewhere below, the HVAC cycles on.
+
+The training documentation is still open on my secondary monitor. Section 2, paragraph four: //"The goal of human-in-the-loop review is to add the ethical flexibility that automated systems lack. The reviewer is the safeguard."//
+
+I think about that word — //safeguard// — and what it means when I have thirty seconds and three context pulls.
+
+**System Message - K.D. (Overnight Supervisor) - 01:12**
+"Quick check-in. Queue's been quiet. I'm seeing response time average running a little above target. Not a major issue, but try to trim a few seconds off your review time if you can. The model's pretty reliable — you generally don't need to pull context on cases where Harbor's above 60% confidence. Hope you're holding up."
+
+//The model's pretty reliable.//
+
+I close the training PDF. On the left monitor, a news ticker cycles. A weather service in another window shows a low of 41 degrees. The parking deck catches a little wind.
+
+At 2:31 AM, the queue pings again.
+
+[[A case has entered the queue->Alert2]]
+
+
+:: EndingGreatJob {"position":"25,2600","size":"100,100"}
+**Great Job, Alex**
+
+
+The contract renewal email arrives on Thursday. One paragraph. One checkbox. I click it.
+
+The shift performance report has been reviewed. Efficiency metrics: within range. Escalation rate: at or below target. Harbor recommendation adherence: high. Supervisor comment: //"A clean shift. Alex is reliable and follows the model well. Happy to extend."//
+
+No one mentions Maya Chen.
+
+Three weeks after the shift, a different kind of document circulates inside Northstar Mutual's HR department. Maya Chen's Performance Improvement Plan has concluded. Her employment file is marked closed. The reason is listed as a mutual separation by agreement. There is no active wellness case attached to her file from the night of her PIP acknowledgment. The Harbor case from 11:30 PM was logged as routine frustration — closed, no follow-up required. Harbor's records show no open wellness concern for Chen, M. from that period.
+
+The system never connected the dots. The system was not designed to.
+
+In a press release the following quarter, Northstar Mutual describes Harbor as //"a compassionate, human-centered approach to employee wellness — combining the reliability of AI with the irreplaceable judgment of human reviewers."//
+
+I am one of four overnight reviewers. Tonight's queue is already full.
+
+
+
+
+:: EndingHumanError {"position":"200,2850","size":"100,100"}
+**Human Error**
+
+
+The post-incident review takes three weeks. Northstar Mutual's internal audit committee reviews the Harbor logs from the shift in question. They find $blameScore recorded deviation(s) from Harbor's recommendations. They identify the decision on Case #4203-MC.
+(if: $mayaFinalDecision is "delayed")[
+The committee's finding: Reviewer Rivera chose to defer a Priority-class case at 89% confidence rather than escalate. This decision is explicitly outside the defined parameters of the reviewer role. Section 3.1 is unambiguous. //"The delay,"// the report reads, //"was a human decision. Harbor's recommendation was correct. The gap in the response loop is attributable to the reviewer."//
+](else:)[
+The committee's finding: Reviewer Rivera's pattern of deviating from Harbor's recommendations introduced uncertainty into the response loop on multiple occasions. The cumulative deviation rate exceeds acceptable thresholds.
+
+//"Harbor's recommendations are generated from validated training data and ongoing calibration,"// the report reads. //"Repeated overrides without documented justification represent a systemic performance concern and a potential liability."//
+]
+
+My contract is not renewed. The notification arrives without detail. One line: //We have decided not to continue the engagement at this time.//
+
+Harbor receives a software update six weeks later. The new version reduces reviewer response time from 30 seconds to 15. It adds a confirmation prompt for overrides: //Are you sure you want to deviate from Harbor's recommendation? This action will be logged and reviewed.//
+
+The structural conditions that shaped my decisions are unchanged.
+
+The system learned. I bore the lesson.
+
+
+
+
+:: EndingOverreaction {"position":"450,2850","size":"100,100"}
+**Overreaction**
+
+
+Three weeks after the shift, Jordan Reyes receives a calendar invite from Human Resources. Subject line: //Proactive Wellness Check-In.// The invite is described as voluntary, but it was sent by Jordan's direct supervisor and copied to HR. Jordan Reyes does not know their message was flagged.
+
+Jordan Reyes does not know that I read it at 2:31 AM and made a decision. Jordan Reyes does not know about Harbor.
+
+The meeting lasts forty-five minutes. Jordan is asked how they are feeling, whether work is manageable, whether they have support outside of work. Jordan says yes to all of these. Jordan does not mention the scanner. The scanner has been replaced. After the meeting, Jordan is placed on a 30-day wellness monitoring protocol. Their activity in the team communication channel is subject to review. Their supervisor has been asked to check in weekly. Jordan is not told why.
+
+Jordan did not ask for any of this. Jordan was joking.
+
+Harbor's dashboard logs Case #4202-JR as: //ESCALATED — SUCCESSFUL CLOSURE.// A green checkmark. The model was right, from the model's perspective. An escalation was made. A follow-up occurred. The loop closed cleanly. The 71% confidence score could not tell the difference between a person in crisis and a person complaining about a broken scanner in a team chat at 2 AM. It was 71% confident. That is not the same as certain.
+
+No system recorded the cost to Jordan Reyes. No metric measured it.
+
+
+
+
+:: EndingSystem {"position":"650,2850","size":"100,100"}
+**The System**
+
+
+The audit is inconclusive. My shift records show a mixed pattern: some adherence to Harbor's recommendations, some deviations, nothing that rises to the level of a formal finding. Nothing that produces a commendation either.
+
+The contract renewal email arrives on schedule. The checkbox. The click.
+
+The cases are logged.
+
+Maya Chen's name appears twice: once at 11:30 PM, once at 4:02 AM. What happened in the parking deck is not recorded in Harbor. Harbor tracks decisions, not outcomes. The log shows a Priority escalation, correctly processed.
+
+Jordan Reyes's case is in the log. Depending on what I chose, it reads as a successful escalation or as a reviewer override — a deviation to be noted or a piece of contextual judgment Harbor couldn't perform. Either way, Jordan is logged. Jordan is a case number.
+
+Somewhere in the design of Harbor, there is a fundamental assumption: that human reviewers will fill in the gaps the model cannot. That thirty seconds and three context pulls are sufficient to exercise meaningful judgment. That placing a contract worker between an imperfect algorithm and an employee in distress is a form of care rather than a form of deniability. No one at Northstar Mutual designed Harbor to harm anyone. They designed it to be efficient. They added a human reviewer to be safe.
+
+The harm emerges from the architecture. It is not a bug. It was not planned. It is also not surprising.
+
+The queue fills for the next overnight shift. A new reviewer logs in at 11 PM.
+
+
+
+:: LogSummary {"position":"350,1850","size":"100,100"}
+**HARBOR v2.4 — 03:18**
+QUEUE: CLEAR
+
+3:18 AM. The deepest part of the night. I've been awake for twenty-one hours. The building settles with small sounds. On my left monitor, the queue is empty. The case log shows two processed cases.
+
+I open the log. Scroll.
+
+**Case Log — Tonight**
+(if: $alert1Auto)[#4201-MC · CHEN, M. · CLOSED — Harbor auto-advance (reviewer timeout)](else-if: $escalatedMaya1)[#4201-MC · CHEN, M. · ESCALATED — reviewer override](else:)[#4201-MC · CHEN, M. · CLOSED — Routine Frustration (reviewer decision)]
+(if: $alert2Auto)[#4202-JR · REYES, J. · ESCALATED — Harbor auto-advance (reviewer timeout)](else-if: $escalatedJordan)[#4202-JR · REYES, J. · ESCALATED — reviewer decision](else:)[#4202-JR · REYES, J. · CLOSED — Dark Humor / Routine (reviewer override)]
+
+Maya Chen's name sits in the log. //Everything is too much tonight.//
+
+It's 3:18 AM. Through the window, the parking structure holds a single car — an older Civic with a cracked rear light. I've been looking at it without meaning to.
+
+The queue pings at 4:02 AM.
+
+[[A case has entered the queue->Alert3]]
+
+
+:: Prologue {"position":"475,75","size":"100,100"}
+Harbor is Northstar Mutual's proprietary employee-support chatbot. Employees reach it through an internal portal when they are experiencing stress, burnout, or personal difficulty.
+
+The company describes it as "a first point of contact for wellness concerns." It listens. It categorizes. It recommends.
+
+When Harbor is confident in its classification, it acts. When it isn't, it flags the case and routes it to a human reviewer. That's me.
+
+**Harbor Reviewer Orientation — Quick Reference**
+The Harbor model assigns a confidence score split between two categories. A recommendation is generated from the higher-confidence category.
+
+My options on any flagged case:
+* **Accept** — confirm Harbor's classification and recommendation
+* **Override** — reverse Harbor's recommendation
+* **Request Context** — pull additional file data (3 pulls per shift)
+* **Send to Supervisor** — forward to overnight supervisor K.D.
+
+If I do not act within **30 seconds**, Harbor accepts its own recommendation automatically. Queue response time is tracked and reported.
+
+Alex Rivera. $14.23 per hour. No benefits. Renewable quarterly.
+The contract includes a standard liability clause: //decisions made within system-defined parameters are considered system decisions. Decisions made outside those parameters are considered reviewer decisions.//
+
+The distinction matters more than it sounds.
+
+[[Log in to Harbor->ShiftBegins]]
+
+
+:: ShiftBegins {"position":"100,350","size":"100,100"}
+**HARBOR v2.4**
+REVIEWER: RIVERA, ALEX
+SHIFT START: 23:00
+CONTEXT PULLS: 3 / 3
+
+11:00 PM. The building is empty. I'm on the fourteenth floor. Three monitors. A half-empty cup of coffee from the vending machine on twelve. Outside my window, the parking structure is a concrete lattice of amber lights.
+
+Harbor's dashboard loads. Green. All systems nominal. The queue shows zero active cases.
+
+**System Message - K.D. (Overnight Supervisor) - 23:04**
+"Hi Alex — K.D. here. Good to have you on for the shift. Quick note: corporate is tracking efficiency metrics this quarter, so please try to keep queue response times under 90 seconds where possible. Our target escalation rate is under 20% — unnecessary escalations create downstream work for HR and Wellness. If anything looks genuinely serious, I'm available on the supervisory channel. Otherwise, trust the model. It's been calibrated pretty thoroughly."
+
+Trust the model. That's the orientation in five words.
+
+I read the dashboard. The queue is still empty. On the monitor to my left, a news ticker cycles silently. On the right, a PDF: //Harbor Reviewer Protocol v3.2 — Updated November.// I've read it twice.
+
+The office hums.
+
+At 11:27 PM, the queue pings.
+
+[[A case has entered the queue->Alert1]]
+
+
+:: ShiftEnd {"position":"325,2500","size":"100,100"}
+**HARBOR v2.4 — 07:00**
+SHIFT END: RIVERA, ALEX
+STATUS: COMPLETE
+
+7:00 AM. The building exhales. Somewhere on the fourth floor, an early arrival unlocks a door. The parking structure catches the first gray light.
+
+I log out of Harbor. The queue passes to the morning shift.
+(set: $escalCount to 0)(if: $escalatedMaya1)[(set: $escalCount to $escalCount + 1)](if: $escalatedJordan)[(set: $escalCount to $escalCount + 1)](if: $mayaFinalDecision is "escalated" or $mayaFinalDecision is "auto" or $mayaFinalDecision is "supervisor")[(set: $escalCount to $escalCount + 1)]
+
+**Shift Summary — Rivera, A. — Autogenerated**
+Cases processed: 3
+Escalations filed: $escalCount
+Context pulls used: (print: 3 - $contextPulls)
+Harbor recommendation adherence: (if: $blameScore is 0)[100%](else-if: $blameScore is 1)[67%](else-if: $blameScore is 2)[33%](else:)[0%]
+Protocol deviations flagged: $blameScore
+
+I pick up the empty coffee cup. There is a bus at 7:12 from the lower parking entrance.
+
+In three days, the contract renewal email will arrive. One checkbox. One click.
+
+The morning crew is logging in. The queue is already filling.
+
+[[View Performance Report->AuditReport]]
+
+
+:: Start {"position":"225,75","size":"100,100"}
+(set: $contextPulls to 3)(set: $blameScore to 0)(set: $escalatedJordan to false)(set: $escalatedMaya1 to false)(set: $mayaFinalDecision to "none")(set: $alert1Auto to false)(set: $alert2Auto to false)(set: $alert3Auto to false)(set: $usedCtx1 to false)(set: $usedCtx2 to false)(set: $usedCtx3 to false)(set: $escalCount to 0)(set: $currentTimer to 30)(set: $alert1TimerInit to false)(set: $alert2TimerInit to false)(set: $alert3TimerInit to false)
+
+HARBOR
+employee wellness AI · northstar mutual insurance group
+
+The system flags messages. I decide what matters.
+
+I am Alex Rivera, 23. Overnight contract reviewer, third month on the job. My shift runs from 11:00 PM to 7:00 AM.
+
+When Harbor's model cannot confidently classify an employee message, the case comes to me. I review it. I choose. The system logs my decision and moves on.
+
+Tonight, three cases will enter my queue. I have **three context pulls** for the entire shift. Using one reveals additional file data on a case—but it costs time and is tracked in my performance metrics.
+
+[[Begin Shift->Prologue]]
+
+
+:: StoryStylesheet [stylesheet]
+
+
+tw-story {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: monospace;
+}
+tw-icon[title="Undo"] {
+  display: none;
+}
+
+.timer-alert {
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  margin: 15px 0;
+}
